@@ -1,8 +1,6 @@
 'use client'
 
-import * as React from 'react'
-import { BookmarkIcon, Compass, GalleryVerticalEnd, Import } from 'lucide-react'
-
+import { BookmarkIcon, Compass, Import } from 'lucide-react'
 import { NavUser } from './nav-user'
 import {
   Sidebar,
@@ -14,25 +12,9 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@/components/ui/sidebar'
-
 import { Link, linkOptions } from '@tanstack/react-router'
 import { NavLinks } from './nav-links'
-import type { NavLinksProps } from '#/types'
-
-const data = {
-  user: {
-    name: 'shadcn',
-    email: 'm@example.com',
-    avatar: '/avatars/shadcn.jpg',
-  },
-  teams: [
-    {
-      name: 'Recall',
-      logo: GalleryVerticalEnd,
-      plan: 'Enterprise',
-    },
-  ],
-}
+import type { NavLinksProps, NavUserProp } from '#/types'
 
 const routes: NavLinksProps['routes'] = linkOptions([
   {
@@ -55,9 +37,9 @@ const routes: NavLinksProps['routes'] = linkOptions([
   },
 ])
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ user }: NavUserProp) {
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -79,7 +61,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavLinks routes={routes} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={user} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

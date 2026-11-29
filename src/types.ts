@@ -1,3 +1,4 @@
+import type { User } from 'better-auth'
 import type { LucideIcon } from 'lucide-react'
 
 export interface NavLinksProps {
@@ -7,4 +8,8 @@ export interface NavLinksProps {
     icon: LucideIcon
     activeOptions: { exact: boolean }
   }[]
+}
+
+export interface NavUserProp {
+  user: User
 }
