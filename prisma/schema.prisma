@@ -24,6 +24,7 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  savedItems     SavedItem[]
 
   @@unique([email])
   @@map("user")
@@ -75,4 +76,31 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+
+enum SavedItemStatus {
+  PENDING 
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+model SavedItem {
+  id      String @id @default(uuid())
+  title   String?
+  url     String
+  content String?
+  summary String?
+  tags    String[]
+  author  String?
+  status  SavedItemStatus
+  userId  String
+  
+  user  User @relation(fields: [userId], references: [id])
+
+  publishedAt DateTime?
+  ogImage String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
