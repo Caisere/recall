@@ -6,7 +6,7 @@ import { Globe, LinkIcon } from 'lucide-react'
 export function ImportTabs() {
   return (
     <Tabs defaultValue="single" className="w-100">
-      <TabsList className="grid w-full grid-col-2">
+      <TabsList className="flex items-center gap-2 w-full">
         <TabsTrigger value="single" className="gap-2">
           <LinkIcon className="size-4" />
           <span>Single URL</span>
@@ -16,12 +16,14 @@ export function ImportTabs() {
           <span>Bulk URL</span>
         </TabsTrigger>
       </TabsList>
-      <TabsContent value="account">
-        <SingleTab />
-      </TabsContent>
-      <TabsContent value="password">
-        <BulkTab />
-      </TabsContent>
+      <>
+        <TabsContent value="single">
+          <SingleTab />
+        </TabsContent>
+        <TabsContent value="bulk">
+          <BulkTab />
+        </TabsContent>
+      </>
     </Tabs>
   )
 }

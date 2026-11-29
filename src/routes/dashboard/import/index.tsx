@@ -1,3 +1,4 @@
+import { ImportTabs } from '#/components/web/dashboard/import/import-tabs'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/dashboard/import/')({
@@ -14,7 +15,7 @@ function RouteComponent() {
             Save web pages to your library for later reading
           </p>
         </div>
-        
+        <ImportTabs />
       </div>
     </div>
   )

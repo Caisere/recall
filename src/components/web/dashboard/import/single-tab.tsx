@@ -13,6 +13,7 @@ import {
   FieldLabel,
 } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
+import { scrapeUrlFn } from '#/data/import'
 import { SingleImportSchema } from '#/schemas/import.schema'
 import { useForm } from '@tanstack/react-form'
 import { Loader } from 'lucide-react'
@@ -30,6 +31,7 @@ export function SingleTab() {
     onSubmit: ({ value }) => {
       startTransition(async () => {
         console.log(value)
+        await scrapeUrlFn({data: value})
       })
     },
   })
