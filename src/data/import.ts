@@ -32,11 +32,12 @@ export const scrapeUrlFn = createServerFn({ method: 'POST' })
         onlyMainContent: true,
       })
 
-      const resultJsonData = result.json as z.infer<typeof extractsSchema>
+      const resultJsonData = result.json as
+        z.infer<typeof extractsSchema> | null | undefined
 
       let publishedAt: Date | null = null
 
-      if (resultJsonData.publishedAt) {
+      if (resultJsonData?.publishedAt) {
         const parsed = new Date(resultJsonData.publishedAt)
 
         if (!isNaN(parsed.getTime())) {

@@ -30,7 +30,6 @@ export function SingleTab() {
     },
     onSubmit: ({ value }) => {
       startTransition(async () => {
-        console.log(value)
         await scrapeUrlFn({data: value})
       })
     },
@@ -41,7 +40,7 @@ export function SingleTab() {
       <CardHeader>
         <CardTitle>Import Single URL</CardTitle>
         <CardDescription>
-          Scrape and dave content from anu web app!
+          Scrape and dave content from any web app!
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -1,11 +1,11 @@
 import z from 'zod'
 
 export const SingleImportSchema = z.object({
-  url: z.url(),
+  url: z.url({ protocol: /^https?$/ }),
 })
 
 export const BulkImportSchena = z.object({
-  url: z.url(),
+  url: z.url({ protocol: /^https?$/ }),
   search: z.string(),
 })
 
