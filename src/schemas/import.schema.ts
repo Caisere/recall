@@ -1,5 +1,10 @@
 import z from 'zod'
 
-export const SingleImport = z.object({
+export const SingleImportSchema = z.object({
   url: z.url(),
+})
+
+export const BulkImportSchena = z.object({
+  url: z.url(),
+  search: z.string(),
 })

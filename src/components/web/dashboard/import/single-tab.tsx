@@ -13,7 +13,7 @@ import {
   FieldLabel,
 } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
-import { SingleImport } from '#/schemas/import.schema'
+import { SingleImportSchema } from '#/schemas/import.schema'
 import { useForm } from '@tanstack/react-form'
 import { Loader } from 'lucide-react'
 import { useTransition } from 'react'
@@ -25,7 +25,7 @@ export function SingleTab() {
       url: '',
     },
     validators: {
-      onSubmit: SingleImport,
+      onSubmit: SingleImportSchema,
     },
     onSubmit: ({ value }) => {
       startTransition(async () => {
